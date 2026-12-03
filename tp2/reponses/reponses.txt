@@ -1,1 +1,5 @@
-Q4: ...
+Q4 : create_bucket n'est pas idempotent. C'est une opération de création, pas
+un « s'assurer que ça existe » : au 2e lancement le bucket existe déjà et
+m'appartient, donc S3 refuse avec BucketAlreadyOwnedByYou. L'exception n'étant
+pas rattrapée, le script s'arrête sur create_bucket et les appels suivants
+(put_bucket_tagging, upload_file) ne sont jamais exécutés
