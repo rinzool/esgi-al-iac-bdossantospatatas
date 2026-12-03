@@ -3,3 +3,10 @@ un « s'assurer que ça existe » : au 2e lancement le bucket existe déjà et
 m'appartient, donc S3 refuse avec BucketAlreadyOwnedByYou. L'exception n'étant
 pas rattrapée, le script s'arrête sur create_bucket et les appels suivants
 (put_bucket_tagging, upload_file) ne sont jamais exécutés
+
+Q5 : 1. **try/except** : un seul appel API, sans condition de course.
+2. **head_bucket** : deux appels API et gestion des erreurs 403/404.
+3. **list_buckets** : récupération inutile de tous les buckets du compte.
+4. **s3.Bucket(...).create()** : même exception à gérer.
+
+**Solution retenue :** try/except, car elle garantit un seul appel API et évite les conditions de course. L'exception `BucketAlreadyOwnedByYou` est ignorée, tandis que `BucketAlreadyExists` bloque le script.
