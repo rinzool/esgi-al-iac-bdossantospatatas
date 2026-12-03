@@ -12,3 +12,5 @@ s3.create_bucket(Bucket=BUCKET_NAME, CreateBucketConfiguration={'LocationConstra
 s3.put_bucket_tagging(Bucket=BUCKET_NAME, Tagging={'TagSet': [{'Key': 'school', 'Value': 'esgi'},
                                                               {'Key': 'promotion', 'Value': 'al-m2'},
                                                               {'Key': 'user', 'Value': 'BDosSantosPatatas'},]})
+upload_file = "source_code_paris.zip"
+s3.upload_file('source_code/source_code_paris.zip', BUCKET_NAME, upload_file)
