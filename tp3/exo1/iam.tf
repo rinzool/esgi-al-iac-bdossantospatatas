@@ -17,9 +17,4 @@ resource "aws_iam_role" "EsgiAlM2LambdaBDosSantosPatatasTp3Exo1" {
     ]
   })
 
-  tags = {
-    school    = "esgi"
-    promotion = "al-m2"
-    user      = "BDosSantosPatatas"
-  }
 }

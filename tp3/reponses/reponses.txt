@@ -1,0 +1,4 @@
+Q6:
+- tags : les tags viennent du bloc tags de la ressource. Le plan affiche -> null parce que j'ai supprimé le bloc tags des ressources.
+- tags_all = tags de la ressource + default_tags du provider. tags_all ne change pas car les tags sont dans default_tags.
+- Conclusion : tags_all est appliqué, donc rien ne change sur AWS.

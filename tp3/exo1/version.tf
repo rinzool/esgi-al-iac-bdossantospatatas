@@ -12,6 +12,13 @@ terraform {
 
 # Instanciation du provider AWS à Paris
 provider "aws" {
+  default_tags {
+    tags = {
+      school    = "esgi"
+      promotion = "al-m2"
+      user      = "BDosSantosPatatas"
+    }
+  }
   region  = "eu-west-3"
   profile = "esgi" # Profil défini dans ~/.aws/credentials
 }

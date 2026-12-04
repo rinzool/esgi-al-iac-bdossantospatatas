@@ -7,9 +7,5 @@ resource "aws_lambda_function" "EsgiAlM2LambdaBDosSantosPatatasTp3Exo1" {
   runtime       = "python3.13"
 
 
-  tags = {
-    school    = "esgi"
-    promotion = "al-m2"
-    user      = "BDosSantosPatatas"
-  }
+
 }
